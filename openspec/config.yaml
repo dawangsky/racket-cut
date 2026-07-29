@@ -1,0 +1,23 @@
+schema: spec-driven
+
+context: |
+  产品：RacketCut — iPhone 原生羽毛球馆长视频本地剪辑。
+  技术栈：Swift / SwiftUI / AVFoundation / SwiftData；纯本地，不上云。
+  工程目录：racket-cut/RacketCut/；规范见根目录 AGENT.md；产品背景见 docs/PRD-racket-cut.md。
+  MVP：用户标注局界 → 局内音频为主+运动为辅去空档 → 草稿按分/按局微调 → 导出按分/按局/合并。
+  不做：比分 OCR、配乐字幕模板、云端、Android/跨端。
+  文档与 UI 文案默认简体中文；代码标识英文。
+
+rules:
+  proposal:
+    - 使用中文撰写
+    - 明确 Non-goals，避免把 V2 比分识别写进 MVP
+  design:
+    - 使用中文撰写
+    - 说明本地分析管线与 AVFoundation 导出策略
+  specs:
+    - 使用 SHALL 需求 + WHEN/THEN 场景
+    - 面向产品的需求名与场景用中文
+  tasks:
+    - 任务使用 - [ ] 复选框
+    - 顺序：骨架与模型 → 局界标注 → 分析引擎 → 草稿 UI → 导出 → 调参与进度体验

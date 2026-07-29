@@ -1,0 +1,38 @@
+name: RacketCut
+options:
+  bundleIdPrefix: com.racketcut
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  developmentLanguage: zh-Hans
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    INFOPLIST_FILE: RacketCut/Info.plist
+    GENERATE_INFOPLIST_FILE: false
+    PRODUCT_BUNDLE_IDENTIFIER: com.racketcut.app
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  RacketCut:
+    type: application
+    platform: iOS
+    sources:
+      - path: RacketCut
+        excludes:
+          - Info.plist
+    settings:
+      base:
+        PRODUCT_NAME: RacketCut
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SUPPORTS_XR_DESIGNED_FOR_IPAD: false
+    info:
+      path: RacketCut/Info.plist
+      properties:
+        CFBundleDisplayName: RacketCut
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSPhotoLibraryUsageDescription: 需要访问相册以导入羽毛球录像进行本地剪辑
+        NSPhotoLibraryAddUsageDescription: 需要将剪辑后的视频保存到相册
