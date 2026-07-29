@@ -1,7 +1,13 @@
 import Foundation
 import AVFoundation
 
-/// Thread-safe wrapper around motion sampling via AVAssetImageGenerator.
+/// 某一时刻的画面运动强度（0~1），由相邻抽帧灰度差分归一化得到。
+struct MotionSample: Sendable {
+    let time: Double
+    let score: Float
+}
+
+/// 稀疏抽帧采样运动强度，避免长视频全帧进内存。
 enum MotionSampler {
     static func analyze(
         asset: AVAsset,
