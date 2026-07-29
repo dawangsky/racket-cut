@@ -43,7 +43,7 @@
 		9A5AD0156F16F8AA524CDCF9 /* AnalysisController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalysisController.swift; sourceTree = "<group>"; };
 		A7F80F36F3F42F861DA68C8F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		D1EB2378235B49553DD9CDC7 /* VideoSourceStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoSourceStore.swift; sourceTree = "<group>"; };
-		D3D0FA9B92A40C0B5409F8E6 /* RacketCut.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RacketCut.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D3D0FA9B92A40C0B5409F8E6 /* RacketCut.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RacketCut.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F6543C5341719831B0EDF6C3 /* AudioEnergyAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioEnergyAnalyzer.swift; sourceTree = "<group>"; };
 		F751D23CCF31F82336F885DF /* ExportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportView.swift; sourceTree = "<group>"; };
 		F956D944F53AC34124E98F7A /* DraftView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DraftView.swift; sourceTree = "<group>"; };
@@ -208,8 +208,6 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
-				TargetAttributes = {
-				};
 			};
 			buildConfigurationList = F4F7AAD5145440298D183C8B /* Build configuration list for PBXProject "RacketCut" */;
 			developmentRegion = "zh-Hans";
@@ -274,6 +272,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = KYA8YN8CRJ;
 				INFOPLIST_FILE = RacketCut/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -422,6 +421,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = KYA8YN8CRJ;
 				INFOPLIST_FILE = RacketCut/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
