@@ -32,13 +32,13 @@ final class PlayerModel {
         let item = AVPlayerItem(url: url)
         player = AVPlayer(playerItem: item)
         durationSeconds = 0
-        // queue 指定为 .main，回调里用 assumeIsolated 更新 UI 状态
+        // AVPlayer 回调是 Sendable，需显式 hop 回 MainActor 再改 UI 状态
         timeObserver = player.addPeriodicTimeObserver(
             forInterval: CMTime(seconds: 0.1, preferredTimescale: 600),
             queue: .main
         ) { [weak self] time in
             let seconds = CMTimeBridge.seconds(time)
-            MainActor.assumeIsolated {
+            Task { @MainActor in
                 self?.currentSeconds = seconds
             }
         }
