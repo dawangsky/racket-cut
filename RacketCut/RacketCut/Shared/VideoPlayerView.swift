@@ -19,6 +19,7 @@ struct VideoPlayerView: UIViewControllerRepresentable {
     }
 }
 
+/// 主线程播放控制与进度；时间观察回调虽在 main queue，仍需显式回到 MainActor 以满足隔离检查。
 @MainActor
 @Observable
 final class PlayerModel {
@@ -31,11 +32,15 @@ final class PlayerModel {
         let item = AVPlayerItem(url: url)
         player = AVPlayer(playerItem: item)
         durationSeconds = 0
+        // queue 指定为 .main，回调里用 assumeIsolated 更新 UI 状态
         timeObserver = player.addPeriodicTimeObserver(
             forInterval: CMTime(seconds: 0.1, preferredTimescale: 600),
             queue: .main
         ) { [weak self] time in
-            self?.currentSeconds = CMTimeBridge.seconds(time)
+            let seconds = CMTimeBridge.seconds(time)
+            MainActor.assumeIsolated {
+                self?.currentSeconds = seconds
+            }
         }
         Task {
             if let duration = try? await item.asset.load(.duration) {
